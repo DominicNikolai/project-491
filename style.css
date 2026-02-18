@@ -1,0 +1,215 @@
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue';
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+body {
+  height: 100vh;
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+}
+
+
+.card-container {
+  perspective: 1000px;
+}
+
+.credit-card {
+  width: 360px;
+  height: 220px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+  cursor: pointer;
+}
+
+.card-container:hover .credit-card {
+  transform: rotateY(20deg) rotateX(15deg) scale(1.05);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card-front {
+  background: linear-gradient(135deg, #d4af37, #b8860b, #ffd700);
+  transform: rotateY(0deg);
+}
+
+.card-back {
+  background: linear-gradient(135deg, #8b6914, #66500f);
+  transform: rotateY(180deg);
+}
+
+.shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-100%);
+  animation: shine 2.5s infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  20% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.chip {
+  position: absolute;
+  width: 50px;
+  height: 40px;
+  top: 30px;
+  left: 30px;
+  background: linear-gradient(135deg, #e6e6e6, #cccccc);
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.card-container:hover .chip {
+  transform: scale(1.1);
+}
+
+.card-number {
+  position: absolute;
+  bottom: 70px;
+  left: 30px;
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.card-holder {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: #fff;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.expiry {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.mastercard-logo {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 80px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.mastercard-circles {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.circle-red {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #eb001b;
+  border-radius: 50%;
+  left: 0;
+}
+
+.circle-yellow {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #f79e1b;
+  border-radius: 50%;
+  right: 0;
+  opacity: 0.9;
+}
+
+.card-container:hover .mastercard-logo {
+  transform: scale(1.1);
+}
+
+.bank-name {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.magnetic-strip {
+  position: absolute;
+  top: 30px;
+  width: 100%;
+  height: 50px;
+  background: #333;
+}
+
+.signature {
+  position: absolute;
+  bottom: 40px;
+  left: 30px;
+  width: 200px;
+  height: 30px;
+  background: #ccc;
+  border-radius: 5px;
+}
+
+.cvv {
+  position: absolute;
+  bottom: 45px;
+  right: 30px;
+  color: #fff;
+  font-size: 16px;
+}
